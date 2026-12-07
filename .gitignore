@@ -1,0 +1,4 @@
+# AI Agent & Local PRD files (keep local only)
+.agents/
+AGENTS.md
+.github/prd.md
