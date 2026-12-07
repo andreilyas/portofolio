@@ -1,37 +1,33 @@
-# Andre Ilyas - Personal Portfolio
+# Andre Ilyas | Portofolio
 
-Portofolio personal Andre Ilyas dengan tema **Dark Space / Galaxy**, antarmuka
-glassmorphism, dan interaksi berbasis JavaScript. Website ini dibuat untuk
-menampilkan proyek, keahlian, pengalaman, serta jalur komunikasi profesional.
+Website portofolio pribadi untuk menampilkan proyek, pengalaman, bidang keahlian, dan kontak Andre Ilyas.
 
-## Live Preview
+## Live site
 
-Website sudah dideploy dapat diakses melalui:
-https://andreilyas.github.io/portofolio/
+[andreilyas.github.io/portofolio](https://andreilyas.github.io/portofolio/)
 
-## Fitur
+## Isi website
 
-- Floating navigation bar dengan navigasi ke setiap section.
-- Hero section dengan profil, tagline, CTA, dan tautan media sosial.
-- Section About untuk memperkenalkan latar belakang dan keahlian.
-- Tech stack dan project showcase dengan kartu interaktif.
-- Live demo [Web Kesehatan - Demam Berdarah](https://andreilyas.github.io/projectwebkesehatan/) beserta repository GitHub-nya.
-- Form kontak dan area guestbook/interaksi pengunjung.
-- Responsive layout untuk desktop, tablet, dan perangkat mobile.
-- Visual dark space dengan efek glow, bintang, dan glassmorphism.
+- Tema gelap dan terang dengan pilihan tema yang disimpan di browser.
+- Navigasi mengambang dengan penanda section aktif dan progress scroll.
+- Profil, bidang keahlian interaktif, pendidikan, dan pengalaman.
+- Showcase proyek, sertifikat, pengalaman, dan teknologi dengan filter kategori.
+- Detail studi kasus proyek edukasi demam berdarah, termasuk masalah, solusi, dan hasil.
+- Form kontak yang menyiapkan pesan di aplikasi email.
+- Buku tamu yang menyimpan pesan di browser pengunjung, bukan di server.
+- Tampilan responsif serta interaksi yang menghormati pengaturan reduced motion.
 
 ## Teknologi
 
 - HTML5
 - CSS3
-- JavaScript (ES6+)
-- Font Awesome untuk ikon
-- Google Fonts
+- Vanilla JavaScript
+- SVG inline untuk ikon
+- Google Fonts, menggunakan Poppins
 
-Project saat ini merupakan website statis tanpa proses build atau dependency
-tambahan.
+Website ini merupakan situs statis. Tidak ada proses build atau dependensi proyek yang perlu dipasang.
 
-## Menjalankan Secara Lokal
+## Menjalankan secara lokal
 
 1. Clone repository:
 
@@ -40,51 +36,29 @@ tambahan.
    cd portofolio
    ```
 
-2. Buka `index.html` di browser, atau gunakan ekstensi Live Server di VS Code.
+2. Buka `index.html` di browser, atau jalankan dengan ekstensi Live Server di VS Code.
 
-## Struktur Project
+## Struktur repository
 
 ```text
 .
-├── index.html
-├── style.css
-├── script.js
+├── .github/
+│   └── workflows/
+│       └── pages.yml
 ├── images/
 │   ├── andree.jpeg
 │   ├── project_arduino.jpeg
 │   ├── project_crimping.jpeg
 │   └── project_web_pro.jpeg
-└── README.md
+├── .gitignore
+├── index.html
+├── README.md
+├── script.js
+└── style.css
 ```
 
-## Arah Pengembangan
+`.gitignore` mengecualikan `.agents/`, `AGENTS.md`, dan `.github/prd.md` dari repository karena berisi panduan kerja lokal.
 
-### Phase 1 - Setup & Design System
+## Deployment
 
-- Menyempurnakan struktur folder dan design system.
-- Menambahkan latar belakang animasi bintang serta efek glassmorphism.
-
-### Phase 2 - Header & Hero
-
-- Menyempurnakan floating navbar, teks CTA, social cards, dan profile frame.
-- Menambahkan widget musik atau playlist coding bila diperlukan.
-
-### Phase 3 - About & Credentials
-
-- Menambahkan resume, pendidikan, pengalaman, dan statistik proyek.
-
-### Phase 4 - Tech Stack & Projects
-
-- Menambahkan filter Projects, Certificates, Awards, dan Tech Stack.
-- Melengkapi detail teknologi, live demo, dan repository setiap project.
-
-### Phase 5 - Contact & Polishing
-
-- Menghubungkan form kontak dan guestbook ke backend atau layanan form.
-- Mengoptimalkan aksesibilitas, performa, dan responsiveness.
-
-## Lisensi
-
-Konten, desain, dan aset dalam repository ini dibuat untuk portofolio pribadi
-Andre Ilyas. Silakan hubungi pemilik repository sebelum menggunakan kembali
-aset atau konten yang ada.
+GitHub Actions menerbitkan website ke GitHub Pages saat ada push ke branch `main`. Konfigurasi workflow ada di [`.github/workflows/pages.yml`](.github/workflows/pages.yml).
