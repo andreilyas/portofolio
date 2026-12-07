@@ -57,8 +57,6 @@ Website ini merupakan situs statis. Tidak ada proses build atau dependensi proye
 └── style.css
 ```
 
-`.gitignore` mengecualikan `.agents/`, `AGENTS.md`, dan `.github/prd.md` dari repository karena berisi panduan kerja lokal.
-
 ## Deployment
 
 GitHub Actions menerbitkan website ke GitHub Pages saat ada push ke branch `main`. Konfigurasi workflow ada di [`.github/workflows/pages.yml`](.github/workflows/pages.yml).
