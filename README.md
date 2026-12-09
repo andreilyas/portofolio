@@ -45,16 +45,19 @@ Website ini merupakan situs statis. Tidak ada proses build atau dependensi proye
 ├── .github/
 │   └── workflows/
 │       └── pages.yml
-├── images/
-│   ├── andree.jpeg
-│   ├── project_arduino.jpeg
-│   ├── project_crimping.jpeg
-│   └── project_web_pro.jpeg
 ├── .gitignore
+├── assets/
+│   ├── css/
+│   │   └── style.css
+│   ├── images/
+│   │   ├── andree.jpeg
+│   │   ├── project_arduino.jpeg
+│   │   ├── project_crimping.jpeg
+│   │   └── project_web_pro.jpeg
+│   └── js/
+│       └── script.js
 ├── index.html
-├── README.md
-├── script.js
-└── style.css
+└── README.md
 ```
 
 ## Deployment

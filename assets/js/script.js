@@ -1,4 +1,5 @@
 const themeToggle = document.querySelector("#theme-toggle");
+const languageToggle = document.querySelector("#language-toggle");
 const menuToggle = document.querySelector("#menu-toggle");
 const navigation = document.querySelector("#main-navigation");
 const navigationLinks = document.querySelectorAll(".nav-link");
@@ -11,7 +12,13 @@ const showcaseFilterLinks = document.querySelectorAll("[data-showcase-filter]");
 const showcaseItems = document.querySelectorAll(".showcase-item");
 const showcaseEmptyState = document.querySelector("#showcase-empty");
 const heroVisual = document.querySelector(".hero-visual");
-const heroArt = document.querySelector(".hero-art");
+const heroWorkbench = document.querySelector(".hero-workbench");
+const workbenchTabs = [...document.querySelectorAll("[data-workbench-tab]")];
+const workbenchPanels = [...document.querySelectorAll("[data-workbench-panel]")];
+const workbenchIndex = document.querySelector(".workbench-index");
+const workbenchRotationToggle = document.querySelector("[data-workbench-rotation]");
+const workflowSteps = [...document.querySelectorAll("[data-workflow-step]")];
+const workflowResult = document.querySelector("[data-workflow-result]");
 const spotlightTargets = document.querySelectorAll(".project-card, .capability-panel");
 const magneticControls = document.querySelectorAll("[data-magnetic]");
 const showcaseFilterTimeouts = new WeakMap();
@@ -38,9 +45,356 @@ const finePointerMotionQuery = window.matchMedia(
     "(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)"
 );
 const themeStorageKey = "andre-ilyas-theme";
+const languageStorageKey = "andre-ilyas-language";
 const themeMeta = document.querySelector('meta[name="theme-color"]');
+const descriptionMeta = document.querySelector('meta[name="description"]');
 const root = document.documentElement;
 
+// Tabel ini menjaga satu markup tetap bisa ditampilkan dalam dua bahasa.
+const localizedCopy = {
+    id: {
+        "Home": "Beranda",
+        "About": "Tentang",
+        "Portfolio": "Portofolio",
+        "Contact": "Kontak",
+        "SYSTEM WORKBENCH": "MEJA KERJA SISTEM",
+        "AI Workflow": "Alur AI",
+        "Web System": "Sistem Web",
+        "Diagnostics": "Diagnostik",
+        "AI & Software Engineering": "Rekayasa AI & Perangkat Lunak",
+        "Web Development": "Pengembangan Web",
+        "Software & Hardware Troubleshooting": "Pemecahan Masalah Software & Hardware",
+        "Semantic HTML5": "HTML5 Semantik",
+        "Native CSS3": "CSS3 Native",
+        "Vanilla JavaScript": "JavaScript Murni",
+        "Live project": "Proyek aktif",
+        "Stack & showcase": "Teknologi & karya",
+        "Tools for turning ideas into reality": "Perangkat untuk mewujudkan ide",
+        "Projects": "Proyek",
+        "Certificates": "Sertifikat",
+        "Experience": "Pengalaman",
+        "Tech Stack": "Teknologi",
+        "Semantic structure": "Struktur semantik",
+        "Responsive interface": "Antarmuka responsif",
+        "Interactive experience": "Pengalaman interaktif",
+        "Utility-first styling": "Gaya utility-first",
+        "Component thinking": "Pola pikir komponen",
+        "Backend foundation": "Dasar backend",
+        "Automation & logic": "Otomasi & logika",
+        "Version control": "Kontrol versi",
+        "Code collaboration": "Kolaborasi kode",
+        "Service integration": "Integrasi layanan",
+        "Relational database": "Basis data relasional",
+        "Application programming": "Pemrograman aplikasi",
+        "Systems programming": "Pemrograman sistem",
+        "Visual design": "Desain visual",
+        "Live Demo": "Demo Langsung",
+        "GitHub Repository": "Repositori GitHub",
+        "Pratinjau gambar Experience": "Pratinjau gambar Pengalaman",
+        "Experience 01": "Pengalaman 01",
+        "Experience 02": "Pengalaman 02",
+        "Experience 03": "Pengalaman 03"
+    },
+    en: {
+        "Lewati ke konten": "Skip to content",
+        "Beralih ke bahasa Inggris": "Switch language to English",
+        "Beralih ke bahasa Indonesia": "Switch language to Indonesian",
+        "Ganti bahasa": "Change language",
+        "Ganti tema": "Change theme",
+        "Andre Ilyas, beranda": "Andre Ilyas, home",
+        "Navigasi utama": "Main navigation",
+        "Workbench interaktif untuk AI, sistem web, dan diagnostik": "Interactive workbench for AI, web systems, and diagnostics",
+        "Tahapan alur AI": "AI workflow steps",
+        "Urutan diagnostik": "Diagnostic sequence",
+        "Filter showcase": "Showcase filters",
+        "Aktifkan tema terang": "Enable light theme",
+        "Aktifkan tema gelap": "Enable dark theme",
+        "Beralih ke tema terang": "Switch to light theme",
+        "Beralih ke tema gelap": "Switch to dark theme",
+        "Buka navigasi": "Open navigation",
+        "Tutup navigasi": "Close navigation",
+        "Andre Ilyas / Rekayasa software & troubleshooting": "Andre Ilyas / Software engineering & troubleshooting",
+        "Rekayasa software & troubleshooting": "Software engineering & troubleshooting",
+        "Rekayasa web,": "Web,",
+        "software, dan AI.": "software, and AI engineering.",
+        "Saya menekuni pengembangan web dan perangkat lunak dengan tujuan berkarier di bidang AI Engineering. Saya juga menelusuri masalah software maupun hardware untuk menemukan penyebab dan langkah perbaikannya.": "I build web and software projects while working toward a career in AI engineering. I also investigate software and hardware issues to identify their causes and determine practical fixes.",
+        "Lihat karya": "View my work",
+        "Tentang saya": "About me",
+        "Profil sosial Andre Ilyas": "Andre Ilyas's social profiles",
+        "Contoh alur kerja, bukan proses live": "Workflow example, not a live process",
+        "Pilih bidang kerja": "Choose a work area",
+        "ALUR AI": "AI WORKFLOW",
+        "Data masuk, hasil terstruktur": "Structured output from incoming data",
+        "Simulasi": "Simulation",
+        "Input data": "Data input",
+        "Teks dari formulir contoh": "Text from a sample form",
+        "Menunggu": "Waiting",
+        "Pemrosesan & validasi": "Processing & validation",
+        "Pemeriksaan format dan field": "Format and field checks",
+        "Output terstruktur": "Structured output",
+        "Field disusun untuk respons": "Fields prepared for a response",
+        "Contoh keluaran": "Sample output",
+        "Menunggu simulasi": "Waiting for simulation",
+        "Selesai": "Complete",
+        "Contoh output siap": "Example output ready",
+        "Berjalan": "In progress",
+        "ARSITEKTUR WEB": "WEB ARCHITECTURE",
+        "Lapisan yang mudah ditelusuri": "Layers that are easy to trace",
+        "Tanpa library": "No libraries",
+        "Struktur": "Structure",
+        "Tampilan": "Presentation",
+        "Interaksi": "Interaction",
+        "Skor performa": "Performance score",
+        "Belum diukur": "Not measured",
+        "Skor aksesibilitas": "Accessibility score",
+        "DIAGNOSTIK SISTEM": "SYSTEM DIAGNOSTICS",
+        "Telusuri sebab sebelum memperbaiki": "Find the cause before fixing it",
+        "Software & hardware": "Software & hardware",
+        "Deteksi gejala": "Identify symptoms",
+        "Catat masalah dan kondisi sistem": "Record the issue and system condition",
+        "Analisis akar masalah": "Root-cause analysis",
+        "Periksa software, konfigurasi, dan komponen": "Inspect software, configuration, and components",
+        "Perbaikan & verifikasi sistem": "Fix & verify the system",
+        "Uji kembali fungsi setelah perbaikan": "Retest functionality after the fix",
+        "Metode kerja, bukan klaim hasil terukur": "Working method, not a claim of measured results",
+        "Rotasi otomatis: nonaktif": "Auto-rotation: off",
+        "Rotasi otomatis: aktif": "Auto-rotation: on",
+        "Rotasi otomatis: jeda": "Auto-rotation: paused",
+        "Jeda perpindahan tab otomatis": "Pause automatic tab switching",
+        "Lanjutkan perpindahan tab otomatis": "Resume automatic tab switching",
+        "Rotasi otomatis dinonaktifkan oleh preferensi gerak": "Auto-rotation is disabled by your motion preference",
+        "Bidang yang saya tekuni": "Areas I work in",
+        "Rekayasa dan pemecahan masalah": "Engineering and problem-solving",
+        "Pilih bidang untuk melihat hal yang saya pelajari dan cara saya mendekati pekerjaan teknis.": "Choose an area to see what I am learning and how I approach technical work.",
+        "Bidang keahlian": "Areas of expertise",
+        "AI & perangkat lunak": "AI & software",
+        "Menghubungkan model dengan kebutuhan nyata.": "Connecting models to real-world needs.",
+        "Saya menyiapkan diri untuk berkarier di bidang AI Engineering dengan mempelajari cara mengintegrasikan model dan menyusun alur kerja yang jelas.": "I am working toward a career in AI engineering by learning to integrate models and build clear workflows.",
+        "Fokus belajar dan praktik": "Learning and practice focus",
+        "Integrasi model ke dalam aplikasi": "Integrating models into applications",
+        "Otomasi alur kerja dan logika program": "Workflow automation and programming logic",
+        "Struktur kode yang mudah dipahami": "Clear, easy-to-follow code",
+        "Pengembangan web": "Web development",
+        "Menyusun antarmuka yang mudah digunakan.": "Building interfaces that are easy to use.",
+        "Saya membuat halaman web dengan struktur yang jelas, tampilan yang menyesuaikan layar, dan interaksi yang bekerja sesuai tujuan.": "I build web pages with clear structure, responsive layouts, and interactions designed around their purpose.",
+        "HTML semantik untuk struktur halaman": "Semantic HTML for page structure",
+        "CSS responsif untuk beragam ukuran layar": "Responsive CSS for different screen sizes",
+        "JavaScript untuk interaksi antarmuka": "JavaScript for interface interactions",
+        "Diagnosis dan perbaikan": "Diagnostics and repair",
+        "Memeriksa penyebab sebelum memilih perbaikan.": "Finding the cause before choosing a fix.",
+        "Saat menghadapi kendala, saya mulai dari gejala dan kondisi perangkat, lalu menelusuri penyebabnya sebelum menentukan langkah penanganan.": "When something goes wrong, I start with the symptoms and device conditions, trace the cause, and then choose a fix.",
+        "Diagnosis masalah software dan sistem operasi": "Diagnosing software and operating-system issues",
+        "Pemeriksaan komponen perangkat keras": "Inspecting hardware components",
+        "Pengujian ulang setelah perbaikan": "Retesting after a repair",
+        "Tentang saya": "About me",
+        "Saya": "I",
+        "Saya mengembangkan web dan perangkat lunak, serta menyiapkan diri untuk berkarier di bidang AI Engineering. Saya juga menelusuri masalah software dan hardware untuk memahami penyebabnya sebelum mencari perbaikan.": "I build web and software projects while preparing for a career in AI engineering. I also investigate software and hardware issues to understand their causes before finding a fix.",
+        "Hubungi saya": "Contact me",
+        "Foto Andre Ilyas": "Photo of Andre Ilyas",
+        "Terbuka untuk kolaborasi": "Open to collaboration",
+        "Cara saya bekerja": "How I work",
+        "Saya mulai dengan memahami kebutuhan atau gejala, lalu memeriksa kemungkinan penyebab sebelum memilih langkah perbaikan. Cara ini saya terapkan saat mengembangkan web maupun menangani kendala perangkat.": "I start by understanding the need or symptoms, then check possible causes before choosing a fix. I apply this approach to both web development and device troubleshooting.",
+        "Lihat proyek": "View projects",
+        "Pendidikan": "Education",
+        "Riwayat pendidikan": "Education",
+        "Pendidikan menengah": "Secondary education",
+        "Pendidikan tinggi": "Higher education",
+        "Kontak": "Contact",
+        "Pengalaman": "Experience",
+        "Proyek web, kolaborasi tim, dan troubleshooting yang pernah saya kerjakan ditampilkan di bagian pengalaman portofolio.": "My web projects, team collaborations, and troubleshooting work are featured in the portfolio's experience section.",
+        "Lihat pengalaman": "View experience",
+        "Teknologi, proyek, dan pencapaian yang sedang saya kembangkan dalam perjalanan belajar dan membangun solusi digital.": "Technologies, projects, and achievements from my ongoing journey of learning and building digital solutions.",
+        "Teknologi proyek": "Project technologies",
+        "Pratinjau website edukasi demam berdarah": "Preview of the dengue education website",
+        "Web Kesehatan: Demam Berdarah": "Health Website: Dengue Fever",
+        "Kesehatan": "Health",
+        "DBD": "Dengue",
+        "Website edukasi responsif tentang gejala, penyebab, dampak, dan pencegahan demam berdarah, lengkap dengan form sosialisasi.": "A responsive educational website about dengue symptoms, causes, impacts, and prevention, with a community outreach form.",
+        "Lihat studi kasus": "View case study",
+        "Masalah": "Challenge",
+        "Informasi tentang gejala, penyebab, dampak, dan pencegahan demam berdarah perlu disajikan dalam satu situs.": "Information about dengue symptoms, causes, impacts, and prevention needed to be brought together in one website.",
+        "Langkah solusi": "Approach",
+        "Menyusun materi edukasi pada website responsif dan menambahkan form sosialisasi.": "Organized educational content in a responsive website and added a community outreach form.",
+        "Hasil": "Outcome",
+        "Website edukasi demam berdarah dengan informasi terstruktur dan form sosialisasi.": "A dengue education website with structured information and a community outreach form.",
+        "Belum ada sertifikat yang ditampilkan.": "No certificates to display yet.",
+        "Buka gambar Web Project Collaboration": "Open Web Project Collaboration image",
+        "Presentasi proyek web bersama tim": "Presenting a web project with the team",
+        "Berlatih membangun dan mempresentasikan solusi web melalui kolaborasi tim dan proses pengembangan yang terarah.": "Practiced building and presenting web solutions through team collaboration and a structured development process.",
+        "Kolaborasi & pengembangan web": "Collaboration & web development",
+        "Buka gambar Network Troubleshooting": "Open Network Troubleshooting image",
+        "Praktik crimping kabel jaringan bersama tim": "Practicing network cable crimping with the team",
+        "Mempraktikkan pemasangan dan penanganan kabel jaringan untuk memahami kebutuhan teknis secara langsung.": "Practiced installing and handling network cables to gain hands-on experience with technical requirements.",
+        "Praktik & troubleshooting": "Hands-on practice & troubleshooting",
+        "Buka gambar Arduino Project": "Open Arduino Project image",
+        "Kolaborasi proyek perangkat Arduino": "Collaborating on an Arduino project",
+        "Mengeksplorasi perangkat dan rangkaian Arduino bersama tim untuk menghubungkan ide dengan prototipe nyata.": "Explored Arduino devices and circuits with a team, turning ideas into working prototypes.",
+        "Eksperimen & prototyping": "Experimentation & prototyping",
+        "Belum ada item pada kategori ini.": "No items in this category yet.",
+        "Pratinjau gambar Experience": "Experience image preview",
+        "Tutup gambar": "Close image",
+        "Ada proyek yang ingin dibahas?": "Have a project to discuss?",
+        "Saya terbuka untuk berdiskusi tentang pengembangan web dan software, AI, atau troubleshooting sistem. Ceritakan kebutuhan Anda melalui formulir atau hubungi saya lewat profil berikut.": "I am open to discussing web and software development, AI, or system troubleshooting. Share your needs through the form or reach out through one of these profiles.",
+        "Nama": "Name",
+        "Nama Anda": "Your name",
+        "Pesan": "Message",
+        "Ceritakan ide atau kebutuhan Anda...": "Tell me about your idea or requirements...",
+        "Kirim Pesan": "Send Message",
+        "Profil dan kontak": "Profiles and contact",
+        "Terhubung lewat kanal berikut": "Connect through these channels",
+        "Profil profesional": "Professional profile",
+        "Aktivitas dan keseharian": "Updates and everyday life",
+        "Repositori dan proyek": "Repositories and projects",
+        "Buku tamu": "Guestbook",
+        "Tinggalkan pesan": "Leave a message",
+        "Tersimpan di browser ini": "Saved in this browser",
+        "Pilih foto profil": "Choose a profile photo",
+        "Tulis nama Anda": "Enter your name",
+        "Tinggalkan pesan positif...": "Leave a kind message...",
+        "Tambahkan pesan": "Add message",
+        "Komentar publik": "Public comments",
+        "Portofolio karya Andre Ilyas": "Andre Ilyas's portfolio",
+        "Kembali ke atas": "Back to top",
+        "Selamat datang di ruang kecil ini. Tinggalkan pesan dan mari saling terhubung.": "Welcome to this little corner. Leave a message and let's connect.",
+        "Lengkapi nama, email, dan pesan sebelum mengirim.": "Please complete your name, email, and message before sending.",
+        "Gunakan JPG, PNG, atau WebP dengan ukuran maksimal 2 MB.": "Use a JPG, PNG, or WebP image no larger than 2 MB.",
+        "Foto profil tidak dapat dibaca.": "The profile photo could not be read.",
+        "Nama dan pesan wajib diisi.": "Name and message are required.",
+        "Pesan berhasil ditambahkan ke guestbook.": "Your message has been added to the guestbook."
+    }
+};
+
+const localeTextNodeSources = new WeakMap();
+const localeAttributeSources = new WeakMap();
+let currentLanguage = "id";
+
+const normalizeCopy = (value) => value.trim().replace(/\s+/g, " ");
+const localizeCopy = (source) =>
+    localizedCopy[currentLanguage][normalizeCopy(source)] || source;
+
+const setLocalizedText = (element, sourceId, sourceEn) => {
+    const englishText =
+        sourceEn || localizedCopy.en[normalizeCopy(sourceId)] || sourceId;
+    element.dataset.localeId = sourceId;
+    element.dataset.localeEn = englishText;
+    element.textContent = currentLanguage === "en" ? englishText : sourceId;
+};
+
+const setLocalizedAttribute = (element, name, sourceId, sourceEn) => {
+    let sources = localeAttributeSources.get(element);
+    if (!sources) {
+        sources = new Map();
+        localeAttributeSources.set(element, sources);
+    }
+
+    const englishText =
+        sourceEn || localizedCopy.en[normalizeCopy(sourceId)] || sourceId;
+    sources.set(name, { id: sourceId, en: englishText });
+    element.setAttribute(name, currentLanguage === "en" ? englishText : sourceId);
+};
+
+const getLocalizedAttributeSource = (element, name) =>
+    localeAttributeSources.get(element)?.get(name);
+
+// Sumber teks disimpan sekali agar perpindahan bahasa tidak menerjemahkan hasil terjemahan.
+const setLanguage = (language, persist = false) => {
+    currentLanguage = language === "en" ? "en" : "id";
+    root.lang = currentLanguage;
+
+    const textWalker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    while (textWalker.nextNode()) {
+        const textNode = textWalker.currentNode;
+        if (
+            textNode.parentElement.closest(".guestbook-comments, [data-locale-id]")
+        ) {
+            continue;
+        }
+
+        if (!localeTextNodeSources.has(textNode)) {
+            localeTextNodeSources.set(textNode, textNode.nodeValue);
+        }
+
+        const source = localeTextNodeSources.get(textNode);
+        const leadingWhitespace = source.match(/^\s*/)[0];
+        const trailingWhitespace = source.match(/\s*$/)[0];
+        const content = source.slice(
+            leadingWhitespace.length,
+            source.length - trailingWhitespace.length
+        );
+        textNode.nodeValue =
+            `${leadingWhitespace}${localizeCopy(content)}${trailingWhitespace}`;
+    }
+
+    document.querySelectorAll("[data-locale-id]").forEach((element) => {
+        element.textContent =
+            currentLanguage === "en"
+                ? element.dataset.localeEn
+                : element.dataset.localeId;
+    });
+
+    document.body.querySelectorAll("*").forEach((element) => {
+        ["aria-label", "title", "placeholder", "alt"].forEach((name) => {
+            let sources = localeAttributeSources.get(element);
+            let source = sources?.get(name);
+            if (!source) {
+                const currentValue = element.getAttribute(name);
+                if (currentValue === null) {
+                    return;
+                }
+
+                setLocalizedAttribute(element, name, currentValue);
+                return;
+            }
+
+            element.setAttribute(
+                name,
+                currentLanguage === "en" ? source.en : source.id
+            );
+        });
+    });
+
+    document.title =
+        currentLanguage === "en"
+            ? "Andre Ilyas | Portfolio"
+            : "Andre Ilyas | Portofolio";
+    descriptionMeta?.setAttribute(
+        "content",
+        currentLanguage === "en"
+            ? "Andre Ilyas's portfolio: web and software development, troubleshooting, and IT support."
+            : "Portofolio Andre Ilyas: pengembangan web dan software, troubleshooting, serta IT support."
+    );
+    languageToggle.textContent = currentLanguage.toUpperCase();
+    languageToggle.setAttribute("aria-pressed", String(currentLanguage === "en"));
+    setLocalizedAttribute(
+        languageToggle,
+        "aria-label",
+        currentLanguage === "id"
+            ? "Beralih ke bahasa Inggris"
+            : "Beralih ke bahasa Indonesia"
+    );
+    setLocalizedAttribute(languageToggle, "title", "Ganti bahasa");
+
+    if (persist) {
+        try {
+            window.localStorage.setItem(languageStorageKey, currentLanguage);
+        } catch (error) {
+            console.warn("Preferensi bahasa tidak dapat disimpan:", error);
+        }
+    }
+};
+
+let initialLanguage = "id";
+try {
+    const savedLanguage = window.localStorage.getItem(languageStorageKey);
+    if (savedLanguage === "id" || savedLanguage === "en") {
+        initialLanguage = savedLanguage;
+    }
+} catch (error) {
+    console.warn("Preferensi bahasa tidak dapat dibaca:", error);
+}
+setLanguage(initialLanguage);
+
+// Pesan guestbook hanya tersimpan di browser ini, bukan dikirim ke server.
 const guestbookStorageKey = "andre-ilyas-guestbook";
 const defaultGuestbookComments = [
     {
@@ -53,6 +407,12 @@ const defaultGuestbookComments = [
 
 let scrollProgressFrame = 0;
 let showcaseFilterGeneration = 0;
+let activeWorkbenchIndex = -1;
+let workbenchRotationEnabled = !reducedMotionQuery.matches;
+let workbenchRotationTimeout = 0;
+let workbenchPanelAnimationTimeout = 0;
+let workflowSimulationVersion = 0;
+const workflowSimulationTimeouts = [];
 
 const updateScrollProgress = () => {
     const scrollableHeight =
@@ -260,19 +620,30 @@ const resetPointerMotion = () => {
     });
     resetHeroTilt();
     heroVisual?.style.setProperty("--hero-parallax-y", "0px");
+    heroWorkbench?.classList.remove("has-pointer");
     spotlightTargets.forEach((target) => target.classList.remove("has-pointer"));
 };
 
 finePointerMotionQuery.addEventListener("change", resetPointerMotion);
 
-if (heroArt) {
-    const tilt = { x: 0, y: 0, targetX: 0, targetY: 0, frame: 0 };
+if (heroWorkbench) {
+    const tilt = {
+        x: 0,
+        y: 0,
+        targetX: 0,
+        targetY: 0,
+        pointerX: 0,
+        pointerY: 0,
+        frame: 0
+    };
 
     const animateTilt = () => {
         tilt.x += (tilt.targetX - tilt.x) * 0.16;
         tilt.y += (tilt.targetY - tilt.y) * 0.16;
-        heroArt.style.setProperty("--tilt-x", `${tilt.x.toFixed(2)}deg`);
-        heroArt.style.setProperty("--tilt-y", `${tilt.y.toFixed(2)}deg`);
+        heroWorkbench.style.setProperty("--tilt-x", `${tilt.x.toFixed(2)}deg`);
+        heroWorkbench.style.setProperty("--tilt-y", `${tilt.y.toFixed(2)}deg`);
+        heroWorkbench.style.setProperty("--spotlight-x", `${tilt.pointerX}px`);
+        heroWorkbench.style.setProperty("--spotlight-y", `${tilt.pointerY}px`);
 
         if (
             Math.abs(tilt.targetX - tilt.x) > 0.03 ||
@@ -294,25 +665,259 @@ if (heroArt) {
         }
     };
 
-    heroArt.addEventListener("pointermove", (event) => {
+    heroWorkbench.addEventListener("pointermove", (event) => {
         if (!finePointerMotionQuery.matches) {
             return;
         }
 
-        const bounds = heroArt.getBoundingClientRect();
+        const bounds = heroWorkbench.getBoundingClientRect();
         const horizontal = ((event.clientX - bounds.left) / bounds.width - 0.5) * 2;
         const vertical = ((event.clientY - bounds.top) / bounds.height - 0.5) * 2;
 
-        tilt.targetX = vertical * -5;
-        tilt.targetY = horizontal * 5;
+        tilt.pointerX = event.clientX - bounds.left;
+        tilt.pointerY = event.clientY - bounds.top;
+        tilt.targetX = vertical * -3;
+        tilt.targetY = horizontal * 3;
+        heroWorkbench.classList.add("has-pointer");
         if (!tilt.frame) {
             tilt.frame = window.requestAnimationFrame(animateTilt);
         }
     });
 
-    heroArt.addEventListener("pointerleave", () => {
+    heroWorkbench.addEventListener("pointerleave", () => {
+        heroWorkbench.classList.remove("has-pointer");
         resetHeroTilt();
     });
+}
+
+const clearWorkflowSimulation = () => {
+    workflowSimulationVersion += 1;
+    workflowSimulationTimeouts.forEach((timeout) => window.clearTimeout(timeout));
+    workflowSimulationTimeouts.length = 0;
+    workflowResult?.setAttribute("aria-live", "off");
+
+    workflowSteps.forEach((step) => {
+        step.classList.remove("is-current", "is-complete");
+        setLocalizedText(step.querySelector("[data-workflow-status]"), "Menunggu");
+    });
+    if (workflowResult) {
+        setLocalizedText(workflowResult, "Menunggu simulasi");
+    }
+};
+
+const runWorkflowSimulation = (announce = false) => {
+    clearWorkflowSimulation();
+    workflowResult?.setAttribute("aria-live", announce ? "polite" : "off");
+    const simulationVersion = workflowSimulationVersion;
+
+    const advanceWorkflow = (stepIndex) => {
+        if (simulationVersion !== workflowSimulationVersion) {
+            return;
+        }
+
+        if (stepIndex > 0) {
+            const completedStep = workflowSteps[stepIndex - 1];
+            completedStep.classList.remove("is-current");
+            completedStep.classList.add("is-complete");
+            setLocalizedText(
+                completedStep.querySelector("[data-workflow-status]"),
+                "Selesai"
+            );
+        }
+
+        const currentStep = workflowSteps[stepIndex];
+        if (!currentStep) {
+            if (workflowResult) {
+                setLocalizedText(workflowResult, "Contoh output siap");
+            }
+            return;
+        }
+
+        currentStep.classList.add("is-current");
+        setLocalizedText(
+            currentStep.querySelector("[data-workflow-status]"),
+            "Berjalan"
+        );
+        workflowSimulationTimeouts.push(
+            window.setTimeout(() => advanceWorkflow(stepIndex + 1), 420)
+        );
+    };
+
+    advanceWorkflow(0);
+};
+
+const clearWorkbenchRotation = () => {
+    window.clearTimeout(workbenchRotationTimeout);
+    workbenchRotationTimeout = 0;
+};
+
+const updateWorkbenchRotationControl = () => {
+    if (!workbenchRotationToggle) {
+        return;
+    }
+
+    const reducedMotion = reducedMotionQuery.matches;
+    workbenchRotationToggle.disabled = reducedMotion;
+    workbenchRotationToggle.setAttribute(
+        "aria-pressed",
+        String(workbenchRotationEnabled && !reducedMotion)
+    );
+
+    if (reducedMotion) {
+        setLocalizedText(workbenchRotationToggle, "Rotasi otomatis: nonaktif");
+        setLocalizedAttribute(
+            workbenchRotationToggle,
+            "aria-label",
+            "Rotasi otomatis dinonaktifkan oleh preferensi gerak"
+        );
+        return;
+    }
+
+    const state = workbenchRotationEnabled ? "aktif" : "jeda";
+    setLocalizedText(
+        workbenchRotationToggle,
+        `Rotasi otomatis: ${state}`,
+        `Auto-rotation: ${workbenchRotationEnabled ? "on" : "paused"}`
+    );
+    setLocalizedAttribute(
+        workbenchRotationToggle,
+        "aria-label",
+        workbenchRotationEnabled
+            ? "Jeda perpindahan tab otomatis"
+            : "Lanjutkan perpindahan tab otomatis"
+    );
+};
+
+// Rotasi berhenti saat kartu digunakan, tab browser disembunyikan, atau reduced motion aktif.
+const scheduleWorkbenchRotation = () => {
+    clearWorkbenchRotation();
+    updateWorkbenchRotationControl();
+
+    if (
+        !heroWorkbench ||
+        !workbenchRotationEnabled ||
+        reducedMotionQuery.matches ||
+        document.hidden ||
+        heroWorkbench.matches(":hover") ||
+        heroWorkbench.contains(document.activeElement)
+    ) {
+        return;
+    }
+
+    workbenchRotationTimeout = window.setTimeout(() => {
+        activateWorkbenchTab((activeWorkbenchIndex + 1) % workbenchTabs.length, false);
+    }, 5000);
+};
+
+const activateWorkbenchTab = (nextIndex, manual = true) => {
+    if (manual) {
+        workbenchRotationEnabled = false;
+        clearWorkbenchRotation();
+        updateWorkbenchRotationControl();
+    }
+
+    if (
+        nextIndex < 0 ||
+        nextIndex >= workbenchTabs.length ||
+        nextIndex >= workbenchPanels.length
+    ) {
+        return;
+    }
+
+    if (activeWorkbenchIndex === nextIndex) {
+        if (!manual) {
+            scheduleWorkbenchRotation();
+        }
+        return;
+    }
+
+    const previousIndex = activeWorkbenchIndex;
+    activeWorkbenchIndex = nextIndex;
+    workbenchTabs.forEach((tab, index) => {
+        const isActive = index === nextIndex;
+        tab.setAttribute("aria-selected", String(isActive));
+        tab.tabIndex = isActive ? 0 : -1;
+    });
+    workbenchPanels.forEach((panel, index) => {
+        panel.hidden = index !== nextIndex;
+        panel.classList.remove("is-entering", "is-visible");
+    });
+
+    const activePanel = workbenchPanels[nextIndex];
+    heroWorkbench.style.setProperty("--active-workbench-tab", String(nextIndex));
+    activePanel.style.setProperty(
+        "--panel-enter-x",
+        nextIndex >= previousIndex ? "1.2rem" : "-1.2rem"
+    );
+    activePanel.classList.add("is-entering");
+    workbenchIndex.textContent = `${String(nextIndex + 1).padStart(2, "0")} / 03`;
+
+    window.clearTimeout(workbenchPanelAnimationTimeout);
+    window.requestAnimationFrame(() => {
+        if (activeWorkbenchIndex === nextIndex) {
+            activePanel.classList.add("is-visible");
+        }
+    });
+    workbenchPanelAnimationTimeout = window.setTimeout(() => {
+        activePanel.classList.remove("is-entering", "is-visible");
+    }, 400);
+
+    if (nextIndex === 0) {
+        runWorkflowSimulation(manual);
+    } else {
+        clearWorkflowSimulation();
+    }
+
+    if (!manual) {
+        scheduleWorkbenchRotation();
+    }
+};
+
+workbenchTabs.forEach((tab, index) => {
+    tab.addEventListener("click", () => activateWorkbenchTab(index));
+    tab.addEventListener("keydown", (event) => {
+        const keyTargets = {
+            ArrowRight: (index + 1) % workbenchTabs.length,
+            ArrowLeft: (index - 1 + workbenchTabs.length) % workbenchTabs.length,
+            Home: 0,
+            End: workbenchTabs.length - 1
+        };
+        const nextIndex = keyTargets[event.key];
+
+        if (nextIndex === undefined) {
+            return;
+        }
+
+        event.preventDefault();
+        workbenchTabs[nextIndex].focus();
+        activateWorkbenchTab(nextIndex);
+    });
+});
+
+workbenchRotationToggle?.addEventListener("click", () => {
+    workbenchRotationEnabled = !workbenchRotationEnabled;
+    if (workbenchRotationEnabled) {
+        scheduleWorkbenchRotation();
+    } else {
+        clearWorkbenchRotation();
+        updateWorkbenchRotationControl();
+    }
+});
+
+heroWorkbench?.addEventListener("pointerenter", clearWorkbenchRotation);
+heroWorkbench?.addEventListener("pointerleave", scheduleWorkbenchRotation);
+heroWorkbench?.addEventListener("focusin", clearWorkbenchRotation);
+heroWorkbench?.addEventListener("focusout", (event) => {
+    if (!heroWorkbench.contains(event.relatedTarget)) {
+        scheduleWorkbenchRotation();
+    }
+});
+document.addEventListener("visibilitychange", scheduleWorkbenchRotation);
+reducedMotionQuery.addEventListener("change", scheduleWorkbenchRotation);
+
+if (workbenchTabs.length > 0) {
+    activateWorkbenchTab(0, false);
+    scheduleWorkbenchRotation();
 }
 
 const setTheme = (theme, persist = false) => {
@@ -320,8 +925,16 @@ const setTheme = (theme, persist = false) => {
     const isLightTheme = activeTheme === "light";
 
     root.dataset.theme = activeTheme;
-    themeToggle?.setAttribute("aria-label", `Aktifkan tema ${isLightTheme ? "gelap" : "terang"}`);
-    themeToggle?.setAttribute("title", `Beralih ke tema ${isLightTheme ? "gelap" : "terang"}`);
+    setLocalizedAttribute(
+        themeToggle,
+        "aria-label",
+        `Aktifkan tema ${isLightTheme ? "gelap" : "terang"}`
+    );
+    setLocalizedAttribute(
+        themeToggle,
+        "title",
+        `Beralih ke tema ${isLightTheme ? "gelap" : "terang"}`
+    );
     themeToggle?.setAttribute("aria-pressed", String(isLightTheme));
     themeMeta?.setAttribute("content", isLightTheme ? "#FAF8F5" : "#111214");
 
@@ -354,7 +967,7 @@ themeToggle?.addEventListener("click", () => {
 const closeNavigation = () => {
     navigation.classList.remove("open");
     menuToggle.setAttribute("aria-expanded", "false");
-    menuToggle.setAttribute("aria-label", "Buka navigasi");
+    setLocalizedAttribute(menuToggle, "aria-label", "Buka navigasi");
 };
 
 menuToggle.addEventListener("click", () => {
@@ -362,7 +975,8 @@ menuToggle.addEventListener("click", () => {
 
     navigation.classList.toggle("open", isExpanded);
     menuToggle.setAttribute("aria-expanded", String(isExpanded));
-    menuToggle.setAttribute(
+    setLocalizedAttribute(
+        menuToggle,
         "aria-label",
         isExpanded ? "Tutup navigasi" : "Buka navigasi"
     );
@@ -398,7 +1012,11 @@ const openLightbox = (image) => {
     lightboxImage.width = image.naturalWidth || Number(image.getAttribute("width"));
     lightboxImage.height = image.naturalHeight || Number(image.getAttribute("height"));
     lightboxImage.src = image.currentSrc || image.src;
-    lightboxImage.alt = image.alt;
+    setLocalizedAttribute(
+        lightboxImage,
+        "alt",
+        getLocalizedAttributeSource(image, "alt")?.id || image.alt
+    );
     lightbox.hidden = false;
     document.body.style.overflow = "hidden";
     lightboxClose?.focus();
@@ -634,6 +1252,7 @@ const animateShowcaseFlip = (previousPositions, filterVersion) => {
     });
 };
 
+// Versi transisi mencegah klik filter cepat menjalankan callback animasi yang sudah usang.
 const applyShowcaseFilter = (selectedTab, animate = true) => {
     if (!selectedTab?.dataset.filter) {
         return;
@@ -805,8 +1424,8 @@ showcaseFilterLinks.forEach((link) => {
 const initialShowcaseTab = [...showcaseTabs].find((tab) => tab.dataset.filter === "projects");
 applyShowcaseFilter(initialShowcaseTab, false);
 
-const setFormStatus = (element, message, type = "") => {
-    element.textContent = message;
+const setFormStatus = (element, message, type = "", messageEn) => {
+    setLocalizedText(element, message, messageEn);
     element.classList.toggle("is-success", type === "success");
     element.classList.toggle("is-error", type === "error");
 };
@@ -825,13 +1444,23 @@ contactForm.addEventListener("submit", (event) => {
     }
 
     const recipient = contactEmailLink.getAttribute("href").replace(/^mailto:/, "");
-    const subject = encodeURIComponent(`Pesan portofolio dari ${name}`);
-    const body = encodeURIComponent(`Nama: ${name}\nEmail: ${email}\n\n${message}`);
+    const subject = encodeURIComponent(
+        currentLanguage === "en"
+            ? `Portfolio inquiry from ${name}`
+            : `Pesan portofolio dari ${name}`
+    );
+    const body = encodeURIComponent(
+        currentLanguage === "en"
+            ? `Name: ${name}\nEmail: ${email}\n\n${message}`
+            : `Nama: ${name}\nEmail: ${email}\n\n${message}`
+    );
 
     window.location.href = `mailto:${recipient}?subject=${subject}&body=${body}`;
     setFormStatus(
         contactStatus,
-        `Periksa aplikasi email Anda untuk meninjau dan mengirim pesan. Jika tidak terbuka, kirim langsung ke ${recipient}.`
+        `Periksa aplikasi email Anda untuk meninjau dan mengirim pesan. Jika tidak terbuka, kirim langsung ke ${recipient}.`,
+        "",
+        `Check your email app to review and send the message. If it does not open, email ${recipient} directly.`
     );
 });
 
@@ -881,7 +1510,12 @@ const createCommentElement = ({ name, message, avatar, createdAt }) => {
         if (avatar) {
             const image = document.createElement("img");
             image.src = avatar;
-            image.alt = `Avatar ${name}`;
+            setLocalizedAttribute(
+                image,
+                "alt",
+                `Avatar ${name}`,
+                `${name}'s avatar`
+            );
             avatarElement.append(image);
         } else {
             avatarElement.textContent = name.slice(0, 1).toUpperCase();
@@ -896,14 +1530,21 @@ const createCommentElement = ({ name, message, avatar, createdAt }) => {
 
         const date = document.createElement("time");
         date.dateTime = createdAt;
-        date.textContent = new Intl.DateTimeFormat("id-ID", {
+        date.textContent = new Intl.DateTimeFormat(
+            currentLanguage === "en" ? "en-US" : "id-ID",
+            {
             day: "numeric",
             month: "short"
-        }).format(new Date(createdAt));
+            }
+        ).format(new Date(createdAt));
 
         const body = document.createElement("p");
         body.className = "comment-body";
-        body.textContent = message;
+        if (message === defaultGuestbookComments[0].message) {
+            setLocalizedText(body, message);
+        } else {
+            body.textContent = message;
+        }
 
         meta.append(author, date);
         content.append(meta, body);
@@ -919,7 +1560,11 @@ const renderGuestbookComments = () => {
     if (comments.length === 0) {
         const emptyState = document.createElement("p");
         emptyState.className = "guestbook-empty";
-        emptyState.textContent = "Belum ada pesan. Jadilah yang pertama meninggalkan catatan.";
+        setLocalizedText(
+            emptyState,
+            "Belum ada pesan. Jadilah yang pertama meninggalkan catatan.",
+            "No messages yet. Be the first to leave a note."
+        );
         guestbookComments.append(emptyState);
         return;
     }
@@ -985,3 +1630,14 @@ guestbookForm.addEventListener("submit", (event) => {
 });
 
 renderGuestbookComments();
+
+languageToggle.addEventListener("click", () => {
+    setLanguage(currentLanguage === "id" ? "en" : "id", true);
+    renderGuestbookComments();
+
+    const selectedShowcaseTab = [...showcaseTabs].find(
+        (tab) => tab.getAttribute("aria-pressed") === "true"
+    );
+    updateShowcaseIndicator(selectedShowcaseTab);
+    updateScrollProgress();
+});

@@ -15,8 +15,9 @@
         href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
         rel="stylesheet"
     >
-    <link rel="stylesheet" href="style.css">
-    <script src="script.js" defer></script>
+    <!-- Jalur relatif membuat aset tetap ditemukan pada URL proyek GitHub Pages. -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    <script src="assets/js/script.js" defer></script>
 </head>
 <body>
     <div class="scroll-progress" aria-hidden="true">
@@ -37,6 +38,14 @@
         </nav>
 
         <div class="header-actions">
+            <button
+                class="language-toggle"
+                id="language-toggle"
+                type="button"
+                aria-label="Beralih ke bahasa Inggris"
+                title="Ganti bahasa"
+                aria-pressed="false"
+            >ID</button>
             <button
                 class="theme-toggle"
                 id="theme-toggle"
@@ -120,22 +129,206 @@
             </div>
 
             <div class="hero-visual">
-                <div class="hero-art" role="img" aria-label="Ilustrasi editorial proyek edukasi demam berdarah">
-                    <div class="hero-art-topline">
-                        <span>CATATAN PROYEK</span>
-                        <span>01 / WEB</span>
+                <article class="hero-workbench" aria-label="Workbench interaktif untuk AI, sistem web, dan diagnostik">
+                    <header class="workbench-header">
+                        <div class="workbench-heading">
+                            <p class="workbench-eyebrow">SYSTEM WORKBENCH</p>
+                            <p class="workbench-context">Contoh alur kerja, bukan proses live</p>
+                        </div>
+                        <span class="workbench-index" aria-hidden="true">01 / 03</span>
+                    </header>
+
+                    <div class="workbench-tabs" role="tablist" aria-label="Pilih bidang kerja">
+                        <span class="workbench-tab-indicator" aria-hidden="true"></span>
+                        <button
+                            class="workbench-tab"
+                            id="workbench-tab-ai"
+                            type="button"
+                            role="tab"
+                            aria-selected="true"
+                            aria-controls="workbench-panel-ai"
+                            tabindex="0"
+                            data-workbench-tab
+                        >
+                            <span class="workbench-tab-number">01.</span>
+                            <span>AI Workflow</span>
+                        </button>
+                        <button
+                            class="workbench-tab"
+                            id="workbench-tab-web"
+                            type="button"
+                            role="tab"
+                            aria-selected="false"
+                            aria-controls="workbench-panel-web"
+                            tabindex="-1"
+                            data-workbench-tab
+                        >
+                            <span class="workbench-tab-number">02.</span>
+                            <span>Web System</span>
+                        </button>
+                        <button
+                            class="workbench-tab"
+                            id="workbench-tab-diagnostics"
+                            type="button"
+                            role="tab"
+                            aria-selected="false"
+                            aria-controls="workbench-panel-diagnostics"
+                            tabindex="-1"
+                            data-workbench-tab
+                        >
+                            <span class="workbench-tab-number">03.</span>
+                            <span>Diagnostics</span>
+                        </button>
                     </div>
-                    <div class="hero-art-main">
-                        <span class="hero-art-kicker">EDUKASI KESEHATAN</span>
-                        <p class="hero-art-title">Kenali<span>.</span><br>pahami<span>.</span><br>cegah<span>.</span></p>
-                        <span class="hero-art-orbit" aria-hidden="true"></span>
-                        <span class="hero-art-seal" aria-hidden="true">DBD</span>
+
+                    <div class="workbench-stage">
+                        <section
+                            class="workbench-panel"
+                            id="workbench-panel-ai"
+                            role="tabpanel"
+                            aria-labelledby="workbench-tab-ai"
+                            tabindex="0"
+                            data-workbench-panel
+                        >
+                            <div class="workbench-panel-heading">
+                                <div>
+                                    <p class="workbench-label">ALUR AI</p>
+                                    <h2>Data masuk, hasil terstruktur</h2>
+                                </div>
+                                <span class="workbench-state">Simulasi</span>
+                            </div>
+                            <ol class="workbench-steps" aria-label="Tahapan alur AI">
+                                <li class="workbench-step" data-workflow-step>
+                                    <span class="workbench-step-number">01</span>
+                                    <div class="workbench-step-copy">
+                                        <h3>Input data</h3>
+                                        <p>Teks dari formulir contoh</p>
+                                    </div>
+                                    <span class="workbench-step-status" data-workflow-status>Menunggu</span>
+                                </li>
+                                <li class="workbench-step" data-workflow-step>
+                                    <span class="workbench-step-number">02</span>
+                                    <div class="workbench-step-copy">
+                                        <h3>Pemrosesan &amp; validasi</h3>
+                                        <p>Pemeriksaan format dan field</p>
+                                    </div>
+                                    <span class="workbench-step-status" data-workflow-status>Menunggu</span>
+                                </li>
+                                <li class="workbench-step" data-workflow-step>
+                                    <span class="workbench-step-number">03</span>
+                                    <div class="workbench-step-copy">
+                                        <h3>Output terstruktur</h3>
+                                        <p>Field disusun untuk respons</p>
+                                    </div>
+                                    <span class="workbench-step-status" data-workflow-status>Menunggu</span>
+                                </li>
+                            </ol>
+                            <div class="workbench-output">
+                                <span class="workbench-output-label">Contoh keluaran</span>
+                                <strong
+                                    role="status"
+                                    aria-live="off"
+                                    aria-atomic="true"
+                                    data-workflow-result
+                                >Menunggu simulasi</strong>
+                            </div>
+                        </section>
+
+                        <section
+                            class="workbench-panel"
+                            id="workbench-panel-web"
+                            role="tabpanel"
+                            aria-labelledby="workbench-tab-web"
+                            tabindex="0"
+                            data-workbench-panel
+                            hidden
+                        >
+                            <div class="workbench-panel-heading">
+                                <div>
+                                    <p class="workbench-label">ARSITEKTUR WEB</p>
+                                    <h2>Lapisan yang mudah ditelusuri</h2>
+                                </div>
+                                <span class="workbench-state">Tanpa library</span>
+                            </div>
+                            <dl class="workbench-stack">
+                                <div>
+                                    <dt>Struktur</dt>
+                                    <dd>Semantic HTML5</dd>
+                                </div>
+                                <div>
+                                    <dt>Tampilan</dt>
+                                    <dd>Native CSS3</dd>
+                                </div>
+                                <div>
+                                    <dt>Interaksi</dt>
+                                    <dd>Vanilla JavaScript</dd>
+                                </div>
+                            </dl>
+                            <dl class="workbench-audits">
+                                <div>
+                                    <dt>Skor performa</dt>
+                                    <dd>Belum diukur</dd>
+                                </div>
+                                <div>
+                                    <dt>Skor aksesibilitas</dt>
+                                    <dd>Belum diukur</dd>
+                                </div>
+                            </dl>
+                        </section>
+
+                        <section
+                            class="workbench-panel"
+                            id="workbench-panel-diagnostics"
+                            role="tabpanel"
+                            aria-labelledby="workbench-tab-diagnostics"
+                            tabindex="0"
+                            data-workbench-panel
+                            hidden
+                        >
+                            <div class="workbench-panel-heading">
+                                <div>
+                                    <p class="workbench-label">DIAGNOSTIK SISTEM</p>
+                                    <h2>Telusuri sebab sebelum memperbaiki</h2>
+                                </div>
+                                <span class="workbench-state">Software &amp; hardware</span>
+                            </div>
+                            <ol class="workbench-steps workbench-diagnostic-steps" aria-label="Urutan diagnostik">
+                                <li class="workbench-step">
+                                    <span class="workbench-step-number">01</span>
+                                    <div class="workbench-step-copy">
+                                        <h3>Deteksi gejala</h3>
+                                        <p>Catat masalah dan kondisi sistem</p>
+                                    </div>
+                                </li>
+                                <li class="workbench-step">
+                                    <span class="workbench-step-number">02</span>
+                                    <div class="workbench-step-copy">
+                                        <h3>Analisis akar masalah</h3>
+                                        <p>Periksa software, konfigurasi, dan komponen</p>
+                                    </div>
+                                </li>
+                                <li class="workbench-step">
+                                    <span class="workbench-step-number">03</span>
+                                    <div class="workbench-step-copy">
+                                        <h3>Perbaikan &amp; verifikasi sistem</h3>
+                                        <p>Uji kembali fungsi setelah perbaikan</p>
+                                    </div>
+                                </li>
+                            </ol>
+                        </section>
                     </div>
-                    <div class="hero-art-footer">
-                        <span>Demam berdarah</span>
-                        <span>Antarmuka web <span aria-hidden="true">↗</span></span>
-                    </div>
-                </div>
+
+                    <footer class="workbench-footer">
+                        <span class="workbench-footer-note">Metode kerja, bukan klaim hasil terukur</span>
+                        <button
+                            class="workbench-rotation-toggle"
+                            type="button"
+                            aria-pressed="true"
+                            aria-label="Jeda perpindahan tab otomatis"
+                            data-workbench-rotation
+                        >Rotasi otomatis: aktif</button>
+                    </footer>
+                </article>
             </div>
         </section>
 
@@ -289,7 +482,7 @@
                         <span class="about-portrait-label-dot"></span>
                         Terbuka untuk kolaborasi
                     </div>
-                    <img src="images/andree.jpeg" alt="Foto Andre Ilyas" width="960" height="1280" loading="lazy">
+                    <img src="assets/images/andree.jpeg" alt="Foto Andre Ilyas" width="960" height="1280" loading="lazy">
                 </div>
 
                 <div class="about-bio">
@@ -545,11 +738,11 @@
                 <a
                     class="experience-card showcase-item"
                     data-showcase-category="experience"
-                    href="images/project_web_pro.jpeg"
+                    href="assets/images/project_web_pro.jpeg"
                     aria-label="Buka gambar Web Project Collaboration"
                 >
                     <div class="experience-image-wrap">
-                        <img src="images/project_web_pro.jpeg" alt="Presentasi proyek web bersama tim" width="843" height="1124" loading="lazy">
+                        <img src="assets/images/project_web_pro.jpeg" alt="Presentasi proyek web bersama tim" width="843" height="1124" loading="lazy">
                     </div>
                     <div class="experience-content">
                         <p class="showcase-label">Experience 01</p>
@@ -562,11 +755,11 @@
                 <a
                     class="experience-card showcase-item"
                     data-showcase-category="experience"
-                    href="images/project_crimping.jpeg"
+                    href="assets/images/project_crimping.jpeg"
                     aria-label="Buka gambar Network Troubleshooting"
                 >
                     <div class="experience-image-wrap">
-                        <img src="images/project_crimping.jpeg" alt="Praktik crimping kabel jaringan bersama tim" width="3024" height="4032" loading="lazy">
+                        <img src="assets/images/project_crimping.jpeg" alt="Praktik crimping kabel jaringan bersama tim" width="3024" height="4032" loading="lazy">
                     </div>
                     <div class="experience-content">
                         <p class="showcase-label">Experience 02</p>
@@ -579,11 +772,11 @@
                 <a
                     class="experience-card showcase-item"
                     data-showcase-category="experience"
-                    href="images/project_arduino.jpeg"
+                    href="assets/images/project_arduino.jpeg"
                     aria-label="Buka gambar Arduino Project"
                 >
                     <div class="experience-image-wrap">
-                        <img src="images/project_arduino.jpeg" alt="Kolaborasi proyek perangkat Arduino" width="4032" height="3024" loading="lazy">
+                        <img src="assets/images/project_arduino.jpeg" alt="Kolaborasi proyek perangkat Arduino" width="4032" height="3024" loading="lazy">
                     </div>
                     <div class="experience-content">
                         <p class="showcase-label">Experience 03</p>
